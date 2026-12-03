@@ -1,47 +1,43 @@
 class MinStack {
 
-    Stack<Integer> stack;
-    Stack<Integer> minStack;
+    private Node head;
 
     public MinStack() {
-        stack = new Stack<Integer>();
-        minStack = new Stack<Integer>();
+        
     }
     
     public void push(int value) {
-        stack.push(value);
-        if(!minStack.isEmpty()){
-            if(minStack.peek() >= value){
-                minStack.push(value);
-            }
+        if(head == null){
+            head = new Node(value, value, null);
         }else{
-                minStack.push(value);
-            
+            head = new Node(value, Math.min(value, head.min), head);
         }
     }
     
     public void pop() {
-        int popped = stack.pop();
-        if(minStack.peek() == popped ){
-            minStack.pop();
-        }
+        head = head.next;
     }
     
     public int top() {
-        if(!stack.isEmpty()){
-            return stack.peek();
-        }else{
-            return 0;
-        }
+        return head.val;
     }
     
     public int getMin() {
-        if(!minStack.isEmpty()){
-            return minStack.peek();
+        return head.min;
+    }
+
+    private class Node{
+        int val;
+        int min;
+        Node next;
+        Node(int val, int min, Node next){
+            this.val = val;
+            this.min = min;
+            this.next = next;
         }
-        return Integer.MAX_VALUE;
     }
 }
+
 /**
  * Your MinStack object will be instantiated and called as such:
  * MinStack obj = new MinStack();
@@ -50,3 +46,7 @@ class MinStack {
  * int param_3 = obj.top();
  * int param_4 = obj.getMin();
  */
+
+// Synced seamlessly with LeetHub Pro
+// Pro features: https://bit.ly/leethubpro | Free version: https://bit.ly/leethubv4
+// Get it here: https://chromewebstore.google.com/detail/bcilpkkbokcopmabingnndookdogmbna
